@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://call-wise.vercel.app/"><strong>🌐 Live Frontend Demo</strong></a>
+  <a href="https://call-wise.vercel.app/login"><strong>🌐 Live Frontend Demo</strong></a>
   ·
   <a href="#getting-started"><strong>Get Started</strong></a>
   ·
@@ -32,7 +32,7 @@ Callwise is a multi-tenant AI receptionist platform for service businesses. It c
 
 The project is designed around a simple principle: **the AI can converse, but critical business actions must be validated by application code.** Availability checks, booking conflicts, tenant boundaries, and safety controls are not left to the language model to invent.
 
-> **Deployment note:** The public [Vercel deployment](https://call-wise.vercel.app/) is the hosted frontend. A complete live voice experience also depends on a reachable backend, PostgreSQL, LiveKit, and the relevant provider credentials. The frontend URL alone does not provision those services.
+> **Deployment note:** The public [Vercel deployment](https://call-wise.vercel.app/login) is the hosted frontend. A complete live voice experience also depends on a reachable backend, PostgreSQL, LiveKit, and the relevant provider credentials. The frontend URL alone does not provision those services.
 
 ## Product preview
 
@@ -181,7 +181,7 @@ GitHub Actions runs backend tests and a production frontend build on pushes and 
 
 ## Deployment
 
-The frontend is deployed at **[call-wise.vercel.app](https://call-wise.vercel.app/)**.
+The frontend is deployed at **[call-wise.vercel.app](https://call-wise.vercel.app/login)**.
 
 For a production frontend deployment, configure `NEXT_PUBLIC_API_URL` in the Vercel project to the public HTTPS base URL of your deployed FastAPI backend. Configure the backend's `CORS_ORIGINS` and `APP_URL` to match the deployed frontend origin. Keep all provider secrets on the backend; do not expose private API keys through `NEXT_PUBLIC_*` variables.
 
