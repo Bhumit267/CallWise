@@ -9,7 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://call-wise.vercel.app/login"><strong>🌐 Live Frontend Demo</strong></a>
+  <a href="https://call-wise.vercel.app"><strong>🌐 Live Frontend</strong></a>
+  ·
+  <a href="https://callwise-1.onrender.com/api/docs"><strong>⚡ Backend API Docs</strong></a>
   ·
   <a href="#getting-started"><strong>Get Started</strong></a>
   ·
@@ -32,7 +34,11 @@ Callwise is a multi-tenant AI receptionist platform for service businesses. It c
 
 The project is designed around a simple principle: **the AI can converse, but critical business actions must be validated by application code.** Availability checks, booking conflicts, tenant boundaries, and safety controls are not left to the language model to invent.
 
-> **Deployment note:** The public [Vercel deployment](https://call-wise.vercel.app/login) is the hosted frontend. A complete live voice experience also depends on a reachable backend, PostgreSQL, LiveKit, and the relevant provider credentials. The frontend URL alone does not provision those services.
+> **Live deployments:**
+> - **Frontend (Vercel):** [https://call-wise.vercel.app](https://call-wise.vercel.app)
+> - **Backend API (Render):** [https://callwise-1.onrender.com](https://callwise-1.onrender.com) ([API Docs](https://callwise-1.onrender.com/api/docs) · [Health Check](https://callwise-1.onrender.com/health))
+>
+> *Note: Render's free tier sleeps after inactivity (the first API request may take ~30–50s to wake up), and real-time voice calls also require a running LiveKit voice worker (`voice_agent`).*
 
 ## Product preview
 
