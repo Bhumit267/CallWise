@@ -17,7 +17,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const refreshAuth = async () => {
     try {
-      const data = await apiClient<any>('/api/auth/me');
+      if (typeof window !== 'undefined') {
+        const hasToken = Boolean(localStorage.getItem('callwise_token'));
+        const hasCsrfCookie = document.cookie.includes('callwise_csrf=');
+        if (!hasToken && !hasCsrfCookie) {
+          setUser(null);
+          setCurrentBusiness(null);
+          setMemberships([]);
+          setRole(null);
+          return;
+        }
+      }
+      const data = await apiClient<any>('/api/auth/me', { timeoutMs: 8000 });
       setUser(data.user);
       const activeBiz = data.current_business || (data.memberships && data.memberships[0]) || null;
       setCurrentBusiness(activeBiz);
@@ -88,6 +99,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch (err) {
       // Ignore error on logout
     } finally {
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem('callwise_token');
+      }
       setUser(null);
       setCurrentBusiness(null);
       setMemberships([]);

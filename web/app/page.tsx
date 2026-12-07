@@ -20,8 +20,11 @@ export default function HomePage() {
   }, [user, isLoading, router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50">
-      <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+    <div className="min-h-screen flex items-center justify-center bg-[#fbfaf6]">
+      <div className="p-6 bg-white brutal-border-3 rounded-2xl brutal-shadow-lg flex items-center gap-3">
+        <Loader2 className="w-6 h-6 animate-spin text-black" />
+        <span className="font-black text-sm uppercase tracking-wider">Loading Callwise...</span>
+      </div>
     </div>
   );
 }

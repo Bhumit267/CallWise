@@ -50,14 +50,19 @@ export function formatApiError(data: any, fallbackStatusText?: string): string {
   return fallbackStatusText || 'Request failed';
 }
 
+export interface ApiClientOptions extends RequestInit {
+  timeoutMs?: number;
+}
+
 export async function apiClient<T = any>(
   endpoint: string,
-  options: RequestInit = {}
+  options: ApiClientOptions = {}
 ): Promise<T> {
+  const { timeoutMs = 15000, ...fetchOptions } = options;
   const url = endpoint.startsWith('http') ? endpoint : `${API_BASE}${endpoint.startsWith('/') ? '' : '/'}${endpoint}`;
   
-  const headers = new Headers(options.headers || {});
-  if (!headers.has('Content-Type') && !(options.body instanceof FormData)) {
+  const headers = new Headers(fetchOptions.headers || {});
+  if (!headers.has('Content-Type') && !(fetchOptions.body instanceof FormData)) {
     headers.set('Content-Type', 'application/json');
   }
 
@@ -70,7 +75,7 @@ export async function apiClient<T = any>(
   }
 
   // Auto-inject CSRF token for mutating requests if running in browser
-  const method = (options.method || 'GET').toUpperCase();
+  const method = (fetchOptions.method || 'GET').toUpperCase();
   if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
     const csrfToken = getCookie('callwise_csrf');
     if (csrfToken && !headers.has('X-CSRF-Token')) {
@@ -78,11 +83,22 @@ export async function apiClient<T = any>(
     }
   }
 
-  const response = await fetch(url, {
-    ...options,
-    headers,
-    credentials: 'include', // Ensures session & csrf cookies are sent
-  });
+  const controller = !fetchOptions.signal && timeoutMs > 0 ? new AbortController() : null;
+  const timeoutId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      ...fetchOptions,
+      headers,
+      credentials: 'include', // Ensures session & csrf cookies are sent
+      signal: fetchOptions.signal || controller?.signal,
+    });
+  } finally {
+    if (timeoutId !== null) {
+      clearTimeout(timeoutId);
+    }
+  }
 
   if (response.status === 204) {
     return {} as T;
