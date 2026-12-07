@@ -13,6 +13,7 @@
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Frontend-Next.js_14-000000?style=flat-square&logo=next.js" alt="Next.js"></a>
   <a href="https://livekit.io/"><img src="https://img.shields.io/badge/Voice-LiveKit_Agents_1.8-002CF2?style=flat-square" alt="LiveKit"></a>
   <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/Database-PostgreSQL_16_pgvector-336791?style=flat-square&logo=postgresql" alt="PostgreSQL"></a>
+  <a href="https://call-wise.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-Visit_Callwise-0A7B83?style=flat-square&logo=vercel" alt="Live Demo"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License"></a>
 </p>
 
@@ -20,9 +21,15 @@
 
 ## Demo & Dashboard
 
-<!-- SLOT FOR DEMO RECORDING (I will record it) -->
-> [!NOTE]
-> **Live Call Walkthrough**: `docs/assets/demo.gif` *(recording placeholder — capture via LiveKit Playground or Dashboard Web Voice)*
+<p align="center">
+  <a href="https://call-wise.vercel.app/"><strong>🚀 Open the Live Callwise App</strong></a>
+  <br>
+  <sub>Hosted frontend deployment · https://call-wise.vercel.app/</sub>
+</p>
+
+> The live deployment provides the hosted Callwise frontend. Full voice and telephony workflows may require the backend services and provider credentials described below.
+
+<!-- Add a recorded end-to-end call walkthrough here when one is available. -->
 
 | 📥 Real-Time Clinic Inbox | 📋 Transcript, Summary & Notes | 📅 Calendar & Slot Booking |
 | :---: | :---: | :---: |
